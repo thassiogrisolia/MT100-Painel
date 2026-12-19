@@ -1,0 +1,33 @@
+/* Duas linhas, com quebra dos controles e sem extrapolar a janela. */
+.topbar{height:auto;min-height:76px;padding:10px 18px;display:grid;grid-template-columns:minmax(180px,.7fr) minmax(260px,1.5fr) minmax(0,1fr);grid-template-areas:"brand headline stats" "actions actions updated";gap:9px 18px;box-sizing:border-box}
+.topbar>.brand{grid-area:brand;min-width:0}
+.topbar>.headline{grid-area:headline;min-width:0}
+.topbar>.topstats{grid-area:stats;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:8px 12px;white-space:normal}
+.topbar>.update-indicator{grid-area:updated;display:block;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.topbar>.actions{grid-area:actions;width:auto;min-width:0;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:7px;white-space:normal}
+.topbar .actions>*{max-width:100%;box-sizing:border-box}
+.topbar .account-controls{flex-wrap:wrap;min-width:0}
+.topbar .account-controls small{display:inline;overflow-wrap:anywhere;min-width:0}
+.topbar .currentclock{display:block;min-width:78px;margin-left:auto}
+.topbar .headline strong{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:950px){.topbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"brand headline" "stats updated" "actions actions";padding:10px 12px;gap:10px}.topbar>.topstats{justify-content:flex-start}}
+@media(max-width:520px){.topbar{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "headline" "stats" "updated" "actions"}.topbar>.update-indicator{text-align:left}.topbar .actions .btn{white-space:normal}.topbar .currentclock{margin-left:0}}
+.topbar>.header-context{grid-area:updated;display:flex;align-items:center;gap:10px;min-width:0;max-width:100%;justify-self:end;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.header-clock-symbol{display:flex;align-items:center;justify-content:center;color:var(--muted);flex:none}
+.header-clock-symbol svg{width:18px;height:18px}
+.topbar .header-context .currentclock{display:block;margin:0;padding:0;border:0;min-width:78px;text-align:left;flex:none}
+.header-context .currentclock strong{font-size:16px;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:.2px}
+.header-context .currentclock span{font-size:10px;line-height:1.6;color:var(--muted)}
+.header-context>.update-indicator{display:block;border-left:1px solid var(--line);padding-left:10px;min-width:0;max-width:100%;text-align:left;font-size:10px;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.header-context>.update-indicator strong{font-size:11px}
+.header-context:has(.update-indicator.error){border-color:var(--red)}
+@media(max-width:520px){.topbar>.header-context{justify-self:stretch;justify-content:flex-start}.header-context>.update-indicator{margin-left:auto}}
+
+/* Interruptor de coletas aprovado: vermelho nos dois estados, somente homologação. */
+.collections-toggle{display:flex;align-items:center;justify-content:center;gap:11px;min-height:35px;padding:7px 10px;border:1px solid #c74352;border-radius:9px;background:#b42332;color:#fff;font:inherit;font-size:11px;font-weight:650;white-space:nowrap;box-shadow:0 2px 6px #090f1820;cursor:pointer}
+.collections-track{display:block;position:relative;flex:none;width:32px;height:18px;border:1px solid #ffd0d5;border-radius:12px;background:#8f1422}
+.collections-track i{position:absolute;top:2px;left:2px;width:12px;height:12px;background:#fff;border-radius:50%;box-shadow:0 1px 3px #0003;transition:transform .15s ease}
+.collections-toggle[aria-checked="true"] .collections-track i{transform:translateX(14px)}
+.collections-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.collections-toggle:disabled{cursor:default}
+@media(prefers-reduced-motion:reduce){.collections-track i{transition:none}}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Via Brasil — Monitoramento de Equipamentos</title>
+<link rel="stylesheet" href="./assets/css/base.css">
+<link rel="stylesheet" href="./assets/css/layout.css">
+<link rel="stylesheet" href="./assets/css/components.css">
+<link rel="stylesheet" href="./assets/css/dashboard.css">
+<link rel="stylesheet" href="./assets/css/infrastructure.css">
+<link rel="stylesheet" href="./assets/css/topology.css">
+<link rel="stylesheet" href="./assets/css/sat.css">
+
+<link rel="stylesheet" href="./assets/css/mcs.css">
+
+<link rel="stylesheet" href="./assets/css/topbar.css">
+
+<link rel="icon" type="image/svg+xml" sizes="any" href="./assets/favicon.svg">
+<meta name="referrer" content="no-referrer">
+<style>
+body:not(.open)>:not(#mirror),.group-move,.drag-handle,.drag-note,#network-alert-toggle{display:none!important}
+#mirror{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;
+background:#113938;color:#fff;font:500 14px system-ui}
+#mirror button{border:0;background:white;color:#143633;border-radius:8px;padding:9px 16px;cursor:pointer}
+#message{flex:1;min-width:185px}#mirror[data-state="late"]{background:#805100}
+#mirror[data-state="old"]{background:#8d3035}
+body:not(.open) #mirror{max-width:560px;margin:18vh auto;padding:28px;border-radius:14px}
+body:not(.open) #message{flex-basis:100%}
+
+body:not(.open){min-height:100vh;background:radial-gradient(ellipse at top,#164b64,#061729 72%);padding:5vw}
+body:not(.open) #mirror{margin:14vh auto 0;background:#0a263c;border:1px solid #346278;box-shadow:0 20px 65px #0005;gap:20px}
+body:not(.open) #mirror:before{content:"MT100   /   MONITORAMENTO";color:#67e8ca;letter-spacing:.15em;font:700 12px system-ui;width:100%}
+body:not(.open) #mirror strong{font-size:20px;line-height:1.4}
+#mirror button{padding:12px 18px;font-weight:650}#mirror button:hover{background:#beffed}
+#site-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin:14px 0}
+#site-list section{border:1px solid #23617a;background:#052638;border-radius:9px;padding:12px;overflow-wrap:anywhere;color:#e4f6ff;font:13px system-ui}
+#site-list strong{color:#7be3ff}#site-list section>div{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;margin-top:9px}#site-list small{grid-column:2;color:#b8d4e3}
+</style><meta name="robots" content="noindex,nofollow"></head>
+<body class="theme-light">
+<section id="mirror"><strong>Via Brasil · V8.31 · Externo · Somente leitura</strong>
+<span id="message" role="status">Conectando ao Firebase…</span>
+<button id="enter" hidden>Entrar com Google</button><button id="exit" hidden>Sair</button></section>
+<header class="topbar">
+  <div class="brand">
+    <svg class="brandmark" viewBox="274 -4 734 244" aria-hidden="true"><defs><clipPath id="brand-symbol-clip"><rect x="274" y="-4" width="734" height="244"/></clipPath></defs><image href="./assets/via_brasil_oficial.png" width="1280" height="608" clip-path="url(#brand-symbol-clip)"/></svg>
+    <div class="brandtext"><b>VIA BRASIL</b><small>CONCESSIONÁRIA DE RODOVIAS</small></div>
+  </div>
+  <div class="headline"><strong>MONITORAMENTO DE EQUIPAMENTOS</strong><span>REDE E INFRAESTRUTURA — PEDÁGIO</span></div>
+  <div class="topstats"><span><i class="dot online"></i> Online <b id="sum-online">–</b></span><span><i class="dot offline"></i> Offline <b id="sum-offline">–</b></span><span><i class="dot noip"></i> Sem IP <b id="sum-noip">–</b></span></div>
+  <div class="update-indicator" id="updated"><strong>Iniciando monitoramento…</strong></div>
+  <div class="actions">
+    <div class="theme-switch" aria-label="Selecionar tema"><button type="button" id="light-btn"><span>☀</span> Claro</button><button type="button" id="dark-btn"><span>☾</span> Escuro</button></div>
+    <label class="checkline" title="Exibir ou ocultar a ilustração da praça de pedágio dentro de cada via"><input id="show-images" type="checkbox" checked> Imagens das vias</label>
+    <label class="checkline" title="Ocultar os endereços IP exibidos no painel"><input id="hide-ips" type="checkbox"> Ocultar IPs</label>
+    <button class="btn" id="fullscreen" title="Exibir em tela cheia">⛶ Tela cheia</button>
+    
+    <div class="currentclock"><strong id="clock">--:--:--</strong><span id="date">--/--/----</span></div>
+  </div>
+</header>
+<main class="shell">
+  <div class="warning" id="connection-warning" role="alert">⚠ Sem conexão com o monitor. Os estados abaixo são da última leitura e podem estar desatualizados.</div>
+  <div class="monitor-overview">
+  <section class="panel bandwidth-column" id="bandwidth-panel" aria-label="Banda local">
+  <h2 class="compact-panel-title">BANDA LOCAL</h2><div class="panel-body" id="bandwidth-panel-body">
+  <section class="network-strip" aria-label="Tráfego da rede do computador monitor">
+  <div class="network-intro"><strong>BANDA LOCAL</strong><small id="network-iface">Obtendo interface do PC…</small></div>
+  <div class="net-stat"><span>Monitor ativo há</span><strong id="net-uptime">00:00:00</strong></div>
+  <div class="net-stat"><span>Download na coleta</span><strong id="net-down">—</strong></div>
+  <div class="net-stat"><span>Upload na coleta</span><strong id="net-up">—</strong></div>
+  <div class="net-stat"><span>Total desde o início</span><strong id="net-total">—</strong></div>
+  <div class="net-graph"><span>Histórico (últimos 5 min) <i class="net-dot down"></i>↓ <i class="net-dot up"></i>↑</span>
+    <svg id="net-chart" viewBox="0 0 240 46" preserveAspectRatio="none" role="img" aria-label="Gráfico de download e upload recentes"><path d="M0 45H240" stroke="currentColor" opacity=".2"/></svg>
+  </div>
+</section>
+<div class="net-status-message" id="network-alert" role="status"><strong id="network-alert-title">Medição de banda indisponível</strong><span id="network-alert-summary"></span><button type="button" id="network-alert-toggle">Ver diagnóstico</button><pre id="network-alert-details" hidden></pre></div>
+  <p class="bandwidth-note">Tráfego somente deste computador, não das praças ou do provedor. Volume da sessão em bytes; taxas em bits/s.</p>
+  </div></section>
+  <section class="panel topology-panel" id="topology-panel" aria-label="Topologia de rede" aria-labelledby="topology-heading">
+    <div class="panel-body" id="topology-panel-body">
+    <div class="topology-heading">
+      <div><h2 id="topology-heading">TOPOLOGIA DE REDE</h2><small id="topology-summary">Aguardando dados ICMP</small></div>
+      </div><div id="site-list"></div><p id="routes" class="topology-note"></p><p class="topology-alert" id="topology-alert" role="status"></p>
+    <div class="topology-tooltip" id="topology-tooltip" role="tooltip" hidden></div>
+    </div>
+  </section>
+  </div>
+<div class="plaza-manager-toolbar" id="plaza-manager-toolbar"></div>
+<div class="layout"><section class="panel" id="infra"></section><section class="plazas" id="plazas"></section></div>
+  <div class="caption-bottom">Indicadores e durações na última coleta do CPD.</div>
+</main>
+<footer class="development-credit" id="development-credit">Desenvolvido por Thassio Grisólia</footer>
+<script type="module">import('./mirror.js').catch(()=>document.getElementById('message').textContent='Falha ao iniciar o acesso. Confira sua conexão e recarregue a página.')</script></body></html>

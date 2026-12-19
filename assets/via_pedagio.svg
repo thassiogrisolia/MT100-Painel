@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 640 260">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8cc0e4"/><stop offset="1" stop-color="#edf5f8"/></linearGradient>
+  <linearGradient id="road" x2="0" y2="1"><stop stop-color="#667481"/><stop offset="1" stop-color="#485362"/></linearGradient>
+  <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#788592"/><stop offset="1" stop-color="#42505f"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#8caec7"/><stop offset="1" stop-color="#3f657e"/></linearGradient>
+  <linearGradient id="car" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#b6c8d4"/></linearGradient>
+ </defs>
+ <rect width="640" height="260" fill="url(#sky)"/>
+ <path d="M0 100 Q80 55 155 105T340 92T640 106 L640 158H0Z" fill="#85a5ac" opacity=".5"/>
+ <path d="M0 135 Q100 90 210 130T430 120T640 138 L640 205H0Z" fill="#648b66"/>
+ <path d="M0 150 Q90 135 180 145T360 139T640 149L640 260H0Z" fill="#467251"/>
+ <path d="M206 110 L437 110 620 260 22 260Z" fill="url(#road)"/>
+ <path d="M223 110 102 260M418 110 550 260" stroke="#f1f2e4" stroke-width="5" stroke-dasharray="27 12" opacity=".92"/>
+ <path d="M324 118 324 260" stroke="#f8fbf9" stroke-width="4" stroke-dasharray="24 16" opacity=".7"/>
+ <g opacity=".9">
+  <path d="M190 60H460L488 81H163Z" fill="url(#roof)" stroke="#c1ccd1" stroke-width="4"/>
+  <path d="M165 81H486V99H165Z" fill="#3c4c5b"/>
+  <path d="M171 98H185V199H171Z" fill="#e9e5d7" stroke="#7a848e" stroke-width="2"/>
+  <path d="M468 98H482V200H468Z" fill="#e9e5d7" stroke="#7a848e" stroke-width="2"/>
+  <path d="M255 98H268V203H255Z" fill="#ddd9cf" stroke="#7a848e" stroke-width="2"/>
+  <path d="M390 98H403V203H390Z" fill="#ddd9cf" stroke="#7a848e" stroke-width="2"/>
+  <rect x="286" y="90" width="72" height="31" rx="5" fill="#273d48" stroke="#17262e" stroke-width="4"/>
+  <path d="M207 140H244V202H207Z" fill="#e7e6d9" stroke="#738496" stroke-width="3"/>
+  <rect x="213" y="147" width="25" height="24" fill="url(#glass)" stroke="#52768a" stroke-width="1"/>
+  <rect x="208" y="191" width="36" height="8" fill="#4d667b"/>
+  <path d="M416 136H448V200H416Z" fill="#e7e6d9" stroke="#758390" stroke-width="3"/>
+  <rect x="423" y="146" width="19" height="20" fill="url(#glass)"/>
+  <rect x="426" y="174" width="14" height="12" fill="#245a8a"/>
+ </g>
+ <g>
+  <rect x="155" y="179" width="16" height="55" rx="4" fill="#f1b92b" stroke="#d38812" stroke-width="3"/>
+  <rect x="479" y="179" width="16" height="55" rx="4" fill="#f1b92b" stroke="#d38812" stroke-width="3"/>
+  <path d="M488 190 581 194" stroke="#fbfbfb" stroke-width="8" stroke-linecap="round"/>
+  <path d="M492 190 581 194" stroke="#ee4b47" stroke-width="4" stroke-dasharray="13 10"/>
+  <path d="M166 192 71 196" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+  <path d="M166 192 71 196" stroke="#e94c49" stroke-width="4" stroke-dasharray="12 10"/>
+ </g>
+ <g>
+  <ellipse cx="322" cy="235" rx="75" ry="13" fill="#222d39" opacity=".35"/>
+  <path d="M260 206 275 176Q278 171 286 171H358Q365 171 370 180L388 207V231Q386 238 377 239H266Q259 235 260 227Z" fill="url(#car)" stroke="#687988" stroke-width="4"/>
+  <path d="M284 178H358L369 205H273Z" fill="#365d76" stroke="#778c9c" stroke-width="2"/>
+  <path d="M282 178H306V205H274ZM313 178H357L368 205H313Z" fill="#527c92"/>
+  <rect x="265" y="207" width="116" height="26" rx="8" fill="#e6eff2"/>
+  <rect x="271" y="219" width="21" height="7" rx="2" fill="#f3d999"/>
+  <rect x="349" y="219" width="24" height="7" rx="2" fill="#f3d999"/>
+  <rect x="300" y="227" width="44" height="7" rx="3" fill="#354653"/>
+  <rect x="275" y="236" width="22" height="10" rx="3" fill="#20262e"/>
+  <rect x="348" y="236" width="22" height="10" rx="3" fill="#20262e"/>
+ </g>
+ <path d="M0 254H640" stroke="#bccbd1" stroke-width="12" opacity=".6"/>
+</svg>

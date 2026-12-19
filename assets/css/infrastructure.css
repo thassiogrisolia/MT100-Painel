@@ -1,0 +1,79 @@
+/* Separação discreta das impressoras e controles visuais dos SATs. */
+.solar-heading{position:relative;min-width:0;container:solar-heading / inline-size}
+.solar-heading:has(.solar-locate) .infra-group-toggle{align-items:flex-start}
+.solar-heading:has(.solar-locate) strong{padding-right:145px;min-height:28px;white-space:normal;line-height:15px}
+.solar-heading small,.solar-heading .infra-group-summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.solar-locate.btn{position:absolute;right:20px;top:0;box-sizing:border-box;width:137px;height:28px;max-width:137px;gap:5px;padding:5px 8px;border-radius:8px;border-color:#126bb4;background:#126bb4;color:#fff;font-size:10px;line-height:16px;white-space:nowrap;cursor:pointer}
+.solar-locate:disabled{cursor:not-allowed}
+.solar-locate[aria-busy=true]{background:#90bce0;border-color:#90bce0;color:#143751;cursor:progress}
+body.theme-dark .solar-locate[aria-busy=true]{background:#426d97;border-color:#426d97;color:#fff}
+.solar-locate-icon{width:14px;height:14px;flex:none}
+.solar-locate[aria-busy=true] .solar-locate-icon{animation:solar-locate-spin 1s linear infinite}
+.solar-locate:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@keyframes solar-locate-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.solar-locate[aria-busy=true] .solar-locate-icon{animation:none}}
+@container solar-heading (max-width:250px){.solar-heading:has(.solar-locate) strong{padding-right:0;min-height:0}.solar-locate.btn{position:static;margin-top:6px;max-width:100%}}
+.infra-inner:has(.infra-toolbar){display:block}.infra-toolbar{padding:6px 3px 12px;border-bottom:1px solid var(--line2);margin-bottom:10px}.infra-search{display:grid;gap:6px;font-size:11px;color:var(--muted)}.infra-search input,.infra-place select{width:100%;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);padding:8px;font:inherit}.infra-filters{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.infra-filters button,.infra-list-tools button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:10px;padding:6px 8px;border-radius:12px;cursor:pointer}.infra-filters button[aria-pressed=true]{background:var(--header);color:#fff;border-color:var(--blue)}.infra-filters small{font-size:9px;margin-left:3px}.infra-place{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;gap:8px;font-size:11px;color:var(--muted)}.infra-list-tools{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}.infra-list-tools button{border-radius:5px;font-size:10px}.infra-list-tools [hidden]{display:none}.infra-results,.infra-empty{font-size:10px;line-height:1.5;color:var(--muted);margin:9px 0 0}.infra-empty{padding:15px}.infra-group-toggle{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:var(--ink);padding:0;min-width:0;font:inherit;cursor:pointer}.infra-group-toggle>span:first-child{flex:1;min-width:0}.infra-group-toggle strong{display:block}.infra-chevron{font-size:16px;color:var(--muted)}.infra-group-summary{display:block;font-size:9px;line-height:1.5;color:var(--muted);margin-top:3px}.infra-group-summary.has-failures{color:var(--red)}.infra-group .infra-items[hidden]{display:none}.group-count small{display:block;font-size:9px;font-weight:400;color:var(--muted)}.group-move:disabled{opacity:.35;cursor:default}.infra-group-collapsed .group-head{margin-bottom:0}@media(max-width:970px) and (min-width:601px){#infra-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}}
+.infra-site+.infra-site{margin-top:8px;border-top:1px solid var(--line2);padding-top:6px}
+.infra-site-title{margin:2px 0 4px;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.35px}
+.infra-site .infra-device{grid-template-columns:minmax(0,1fr) 91px 9px}
+.infra-site .infra-name{grid-column:1;grid-row:1;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35}
+.infra-site .infra-extra:not(.ip){grid-column:1;grid-row:2;text-align:left;white-space:normal}
+.infra-site .infra-extra.ip{grid-column:2;grid-row:1}
+.infra-site .infra-device>.dot{grid-column:3;grid-row:1}
+/* Cadastro: janela ampla, com todas as colunas visíveis em telas de computador. */
+.recorder-fields{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0}.recorder-fields[hidden]{display:none}.recorder-fields legend,.recorder-editor summary{font-size:11px;color:var(--muted)}.recorder-editor{margin-top:6px}.recorder-editor summary{cursor:pointer}.recorder-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.recorder-inputs label{display:grid;gap:4px;font-size:10px;color:var(--muted)}.recorder-inputs input,.recorder-inputs select{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:5px;padding:6px;background:var(--surface);color:var(--ink);font:inherit}.recorder-editor .recorder-inputs{grid-template-columns:1fr}@media(max-width:550px){.recorder-fields .recorder-inputs{grid-template-columns:1fr}}
+#config-dialog{width:min(1640px,calc(100vw - 32px));max-width:calc(100vw - 24px)}
+#config-dialog .settings-table{table-layout:fixed;min-width:1050px;width:100%}
+#config-dialog .settings-table th:nth-child(1){width:130px}
+#config-dialog .settings-table th:nth-child(2){width:190px}
+#config-dialog .settings-table th:nth-child(4){width:155px}
+#config-dialog .settings-table th:nth-child(5){width:65px}
+#config-dialog .settings-table th:nth-child(7){width:88px}
+#config-dialog .settings-table td{overflow-wrap:anywhere}
+#config-dialog .settings-table input{min-width:0;width:100%}
+#config-dialog .settings-table input.config-visible{width:19px;min-width:19px}
+/* A coluna fixa de ações não pode interceptar cliques no rodapé. */
+#config-dialog .editor-table-scroll{position:relative;z-index:0;isolation:isolate}
+#config-dialog .modal-bottom{z-index:3;isolation:isolate}
+#config-dialog .editor-manage{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0;color:var(--muted)}
+#config-dialog .editor-manage small{font-size:11px}
+#config-dialog .editor-manage>.btn{flex-shrink:0}
+#config-dialog .config-group-row th{padding:9px 8px;background:var(--surface);border-top:1px solid var(--line2);color:var(--ink)}
+#config-dialog .config-group-row th>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#config-dialog [data-config-group]{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+#config-dialog [data-config-group] small{font-weight:400;color:var(--muted)}
+#config-dialog .editor-group-add,#config-dialog .editor-remove{border:1px solid var(--line2);border-radius:5px;background:var(--surface);color:var(--ink);padding:4px 7px;font:inherit;font-size:10px;white-space:nowrap;cursor:pointer}
+#config-dialog .editor-remove{color:var(--red)}
+#config-dialog .settings-table thead th:last-child{position:sticky;right:0;z-index:2;background:var(--header);color:#fff}
+#config-dialog tr[data-editor-device]>td:last-child{position:sticky;right:0;z-index:1;background:var(--panel)}
+#config-dialog .pending-removal td{background:rgba(180,50,50,.08)}
+#config-dialog .pending-removal input{opacity:.6}
+#config-dialog .editor-new-label,#config-dialog .editor-remove-label{display:block;font-size:10px;margin-top:3px;color:var(--blue)}
+#config-dialog .editor-remove-label{color:var(--red)}
+#config-dialog .infra-device-form{margin:10px 0 15px;border:1px solid var(--line2);border-radius:8px;padding:12px;background:var(--surface)}
+#config-dialog .infra-device-form[hidden]{display:none}
+#config-dialog .infra-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+#config-dialog .infra-form-grid label{display:grid;gap:4px;font-size:11px;color:var(--muted)}
+#config-dialog .infra-form-grid input{width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:8px;background:var(--panel);color:var(--ink);font:inherit}
+#config-dialog .infra-form-grid select{width:100%;min-width:0;border:1px solid var(--line);border-radius:5px;padding:8px;background:var(--panel);color:var(--ink);font:inherit}
+#config-dialog .infra-form-grid [hidden]{display:none}
+#config-dialog .infra-form-note{grid-column:1/-1}
+#config-dialog .infra-form-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#config-dialog #infra-form-error{flex:1;color:var(--red);font-size:11px}
+#config-dialog .editor-empty{text-align:center;padding:18px;color:var(--muted)}
+@media(max-width:600px){#config-dialog .editor-manage{align-items:flex-start;flex-direction:column}#config-dialog .infra-form-grid{grid-template-columns:minmax(0,1fr)}#config-dialog .infra-form-actions{flex-wrap:wrap}#config-dialog #infra-form-error{flex-basis:100%}}
+
+/* Estados exclusivos dos dataloggers; nenhuma mudança de estilo nos demais grupos. */
+:root{--solar-rest:#2563eb}body.theme-dark{--solar-rest:#7db5ff}
+.dot.resting,.pip-dot.resting{background:var(--solar-rest);box-shadow:none}.dot.locating,.pip-dot.locating{background:var(--orange,#dba333);box-shadow:none}
+.solar-state{grid-column:1/-1;font-size:10px;color:var(--muted);line-height:1.4}.solar-state.online{color:var(--green)}.solar-state.offline{color:var(--red)}.solar-state.locating{color:var(--orange,#c48a1d)}
+.solar-state.resting,.pip-device.resting .pip-device-state,#detail-elapsed.resting{display:inline-flex;align-items:center;gap:4px;color:var(--solar-rest)}
+.infra-group-summary.all-resting{color:var(--solar-rest)}
+.symbol.solar-moon{width:15px;height:15px;fill:currentColor;stroke:currentColor;stroke-width:1.2;flex:none}
+.solar-dialog{width:min(1120px,95vw);max-height:88vh;overflow:auto;box-sizing:border-box;padding:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.solar-dialog .modal-head{position:sticky;top:-18px;background:var(--panel);z-index:1}.solar-dialog p{font-size:12px;color:var(--muted);line-height:1.5}
+.solar-dialog fieldset{min-width:0;border:1px solid var(--line);border-radius:8px;margin:12px 0;padding:12px}.solar-dialog legend{font-weight:700;font-size:13px}.solar-dialog small{font-size:10px;color:var(--muted)}
+.solar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.solar-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px}.solar-grid input,.solar-grid select,.solar-grid textarea{box-sizing:border-box;max-width:100%;min-width:0;padding:8px;border-radius:5px;border:1px solid var(--line);font:inherit;background:var(--surface);color:var(--ink)}.solar-grid input[type=checkbox]{align-self:flex-start}.solar-wide{grid-column:1/-1}
+.solar-diagnostics{display:grid;grid-template-columns:180px minmax(0,1fr);gap:5px 10px;font-size:11px;margin:14px 0 0}.solar-diagnostics dt{color:var(--muted)}.solar-diagnostics dd{margin:0;overflow-wrap:anywhere}.solar-actions{display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:-18px;padding:12px 0;background:var(--panel)}#solar-message{min-height:1.5em}
+@media(max-width:720px){.solar-grid{grid-template-columns:1fr}.solar-diagnostics{grid-template-columns:1fr}.solar-diagnostics dd{margin-bottom:6px}.solar-actions{flex-wrap:wrap}}
