@@ -1,6 +1,6 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut,
-  setPersistence,inMemoryPersistence} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+  setPersistence,browserLocalPersistence} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
 import {getFirestore,doc,getDocFromServer} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
 import {config} from './config.js';
 import {store} from './assets/js/state.js';
@@ -17,7 +17,7 @@ import {validateLive,snapshotWindow,windowExpired} from './policy.js';
 const $=id=>document.getElementById(id);
 if(window.top!==window.self)throw Error('frame');
 const app=initializeApp(config), auth=getAuth(app), db=getFirestore(app);
-await setPersistence(auth,inMemoryPersistence);
+await setPersistence(auth,browserLocalPersistence);
 let epoch=0, revision, catalog, timer, pending=false, shown, topology;
 function lock(message){
   document.body.classList.remove('open');
