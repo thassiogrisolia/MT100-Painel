@@ -13,13 +13,16 @@ import {createTopologyView} from './assets/js/topology.js';
 import {renderNetwork} from './assets/js/network.js';
 import {install} from './assets/js/user-preferences.js';
 import {validateLive,snapshotWindow,windowExpired} from './policy.js';
+import {initRetigrafico} from './assets/js/retigrafico.js';
+import {mapCatalog} from './assets/js/retigrafico-catalog.js';
 
 const $=id=>document.getElementById(id);
 if(window.top!==window.self)throw Error('frame');
 const app=initializeApp(config), auth=getAuth(app), db=getFirestore(app);
 await setPersistence(auth,browserLocalPersistence);
-let epoch=0, revision, catalog, timer, pending=false, shown, topology;
+let epoch=0, revision, catalog, timer, pending=false, shown, topology, retigraph;
 function lock(message){
+  retigraph?.closePiP();
   document.body.classList.remove('open');
   $('message').textContent=message;
   shown=null;
@@ -35,7 +38,7 @@ $('enter').onclick=async()=>{
   catch{$('message').textContent='Não foi possível entrar. Confira se o navegador permite a janela de login.';}
 };
 $('exit').onclick=async()=>{
-  epoch++;clearTimeout(timer);
+  epoch++;clearTimeout(timer);retigraph?.closePiP();
   document.body.classList.remove('open');
   await signOut(auth);
 };
@@ -46,6 +49,7 @@ function freshness(){
   const age=Math.max(0,now-(shown.valid?shown.scan:shown.sent),now-shown.sent)/60000;
   const delayed=age>shown.minutes+Math.min(5,shown.minutes/3) || shown.disconnected;
   const stale=age>=shown.minutes*2 || !shown.valid;
+  retigraph?.refreshStatus(store.devices,stale||shown.disconnected);
   const label=stale?'Dados desatualizados':delayed?'Sincronização atrasada':'Atualizado';
   $('mirror').dataset.state=stale?'old':delayed?'late':'ok';
   $('message').textContent=label+' · '+catalog.user+' · Envio '+new Date(shown.sent).toLocaleString('pt-BR')
@@ -63,6 +67,7 @@ function paint(data,live){
     initInfrastructure(()=>renderInfrastructure());
     initPanels();
     topology=createTopologyView();
+    retigraph=initRetigrafico({notify:message=>{ $('message').textContent=message; }});
     $('light-btn').onclick=()=>setTheme('light');
     $('dark-btn').onclick=()=>setTheme('dark');
     $('show-images').onchange=e=>showImages(e.target.checked);
@@ -79,6 +84,7 @@ function paint(data,live){
   if(data.topology)topology.render(data.topology);
   else topology.unavailable(Error('Sem leitura do CPD'));
   renderNetwork(data.network);
+  try{retigraph?.render(mapCatalog(catalog),store.devices,!valid);}catch(error){retigraph?.unavailable();console.warn('Retigráfico indisponível',error.name);}
   $('date').textContent=new Date(sent).toLocaleDateString('pt-BR');
   $('clock').textContent=new Date(sent).toLocaleTimeString('pt-BR');
   document.body.classList.add('open');
@@ -106,7 +112,7 @@ async function sync(id){
     validateLive(live,auth.currentUser.uid);
     if(shown?.sent!==live.sent.toMillis()){
       try {paint(JSON.parse(live.payload),live);}
-      catch {document.body.classList.remove('open');shown=null;$('message').textContent='Falha ao montar painel. Recarregue a página.';}
+      catch {retigraph?.closePiP();document.body.classList.remove('open');shown=null;$('message').textContent='Falha ao montar painel. Recarregue a página.';}
     }
     else {Object.assign(shown,snapshotWindow(live,shown));shown.disconnected=false;freshness();}
   }catch(e){

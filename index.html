@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="./assets/css/dashboard.css">
 <link rel="stylesheet" href="./assets/css/infrastructure.css">
 <link rel="stylesheet" href="./assets/css/topology.css">
+<link rel="stylesheet" href="./assets/css/retigrafico.css">
 <link rel="stylesheet" href="./assets/css/sat.css">
 
 <link rel="stylesheet" href="./assets/css/mcs.css">
@@ -33,12 +34,9 @@ body:not(.open) #mirror{margin:14vh auto 0;background:#0a263c;border:1px solid #
 body:not(.open) #mirror:before{content:"MT100   /   MONITORAMENTO";color:#67e8ca;letter-spacing:.15em;font:700 12px system-ui;width:100%}
 body:not(.open) #mirror strong{font-size:20px;line-height:1.4}
 #mirror button{padding:12px 18px;font-weight:650}#mirror button:hover{background:#beffed}
-#site-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:10px;margin:14px 0}
-#site-list section{border:1px solid #23617a;background:#052638;border-radius:9px;padding:12px;overflow-wrap:anywhere;color:#e4f6ff;font:13px system-ui}
-#site-list strong{color:#7be3ff}#site-list section>div{display:grid;grid-template-columns:auto 1fr;gap:2px 6px;align-items:center;margin-top:9px}#site-list small{grid-column:2;color:#b8d4e3}
 </style><meta name="robots" content="noindex,nofollow"></head>
 <body class="theme-light">
-<section id="mirror"><strong>Via Brasil · V8.31 · Externo · Somente leitura</strong>
+<section id="mirror"><strong>Via Brasil · V8.31.1 · Externo · Somente leitura</strong>
 <span id="message" role="status">Conectando ao Firebase…</span>
 <button id="enter" hidden>Entrar com Google</button><button id="exit" hidden>Sair</button></section>
 <header class="topbar">
@@ -60,6 +58,40 @@ body:not(.open) #mirror strong{font-size:20px;line-height:1.4}
 </header>
 <main class="shell">
   <div class="warning" id="connection-warning" role="alert">⚠ Sem conexão com o monitor. Os estados abaixo são da última leitura e podem estar desatualizados.</div>
+  <div id="retigrafico-host" data-retigrafico-host hidden>
+<section class="main" data-map-panel data-theme="light" aria-label="Retigráficos das rodovias">
+<div class="reti-menu"><h2>Retigráficos</h2><nav class="route-menu" aria-label="Selecionar rodovia">
+<button type="button" class="cursor-interaction" data-route="100" aria-pressed="true">MT-100</button>
+<button type="button" class="cursor-interaction" data-route="246" aria-pressed="false">MT-246</button>
+<button type="button" class="cursor-interaction" data-route="320" aria-pressed="false">MT-320</button>
+</nav>
+<div class="map-actions">
+<button type="button" class="cursor-interaction" data-geographic-toggle aria-expanded="true" aria-controls="reti-geographic-panel">Ocultar mapa</button>
+<button type="button" class="cursor-interaction map-theme" data-map-theme aria-label="Ativar tema escuro no retigráfico" data-tooltip="Ativar tema escuro" aria-pressed="false"><span class="map-moon" aria-hidden="true"></span><span class="map-sun" aria-hidden="true">☀</span></button>
+<button type="button" class="cursor-interaction" data-map-hide aria-expanded="true" aria-controls="reti-map-content">Ocultar</button>
+<button type="button" class="pip-launch" data-map-pip aria-label="Destacar em PiP" title="Destacar em PiP" aria-pressed="false">⧉</button>
+</div></div>
+<div id="reti-map-content" data-map-content class="rt-map-layout">
+<aside class="rt-geographic-panel" id="reti-geographic-panel" data-geographic-panel aria-label="Mapa de Mato Grosso">
+<h3>Mapa de Mato Grosso</h3><div class="rt-geo-subtitle">Concessões Via Brasil</div>
+<div class="rt-geographic-drawing" data-geographic-drawing></div>
+<div class="rt-geographic-legend"><span><i style="--geo-color:#69B39B"></i>MT-100</span><span><i style="--geo-color:#EAB61D"></i>MT-246</span><span><i style="--geo-color:#55879C"></i>MT-320</span></div>
+<p class="rt-geo-help">Clique no traçado para selecionar a rodovia.</p>
+<div class="rt-geo-current" data-geographic-current aria-live="polite"></div>
+<div class="rt-geo-sources">Fontes: <a href="https://www.ibge.gov.br/geociencias/organizacao-do-territorio/malhas-territoriais.html" target="_blank" rel="noopener noreferrer">IBGE</a> · <a href="https://mapas.sinfra.mt.gov.br/server/rest/services/centralinfra_dbo_TBVGEOTRECHO/FeatureServer/0" target="_blank" rel="noopener noreferrer">SINFRA/MT</a></div>
+</aside>
+<button type="button" class="rt-map-divider" data-geographic-divider role="separator" aria-orientation="vertical" aria-controls="reti-geographic-panel" aria-label="Redimensionar mapa. Arraste ou use as setas esquerda e direita." aria-valuemin="180" aria-valuemax="640" aria-valuenow="360" data-tooltip="Arraste para aumentar ou diminuir o mapa"><span aria-hidden="true">⋮</span></button>
+<div class="rt-retigraph-content" data-retigraph-content>
+<div class="caption" data-caption></div>
+<div data-boards></div>
+<div class="legend" data-legend aria-label="Legenda dos equipamentos"></div>
+<div class="footer" data-footer></div>
+</div>
+</div>
+<div class="footer" data-map-note role="status" hidden></div>
+<div class="sr" aria-live="polite" data-announcer></div>
+</section>
+  </div>
   <div class="monitor-overview">
   <section class="panel bandwidth-column" id="bandwidth-panel" aria-label="Banda local">
   <h2 class="compact-panel-title">BANDA LOCAL</h2><div class="panel-body" id="bandwidth-panel-body">
@@ -74,13 +106,23 @@ body:not(.open) #mirror strong{font-size:20px;line-height:1.4}
   </div>
 </section>
 <div class="net-status-message" id="network-alert" role="status"><strong id="network-alert-title">Medição de banda indisponível</strong><span id="network-alert-summary"></span><button type="button" id="network-alert-toggle">Ver diagnóstico</button><pre id="network-alert-details" hidden></pre></div>
-  <p class="bandwidth-note">Tráfego somente deste computador, não das praças ou do provedor. Volume da sessão em bytes; taxas em bits/s.</p>
+  <p class="bandwidth-note">Tráfego somente do servidor do CPD, não das praças ou do provedor. Volume da sessão em bytes; taxas em bits/s.</p>
   </div></section>
   <section class="panel topology-panel" id="topology-panel" aria-label="Topologia de rede" aria-labelledby="topology-heading">
     <div class="panel-body" id="topology-panel-body">
     <div class="topology-heading">
       <div><h2 id="topology-heading">TOPOLOGIA DE REDE</h2><small id="topology-summary">Aguardando dados ICMP</small></div>
-      </div><div id="site-list"></div><p id="routes" class="topology-note"></p><p class="topology-alert" id="topology-alert" role="status"></p>
+      <div class="topology-legend" aria-label="Tipos de conexões, independentes do status">
+        <span><i></i>Link lógico / MT100</span><span><i class="primary"></i>Rota / enlace principal</span>
+        <span><i class="backup"></i>Rota / enlace alternativo (BKP)</span><span><i class="unconfigured"></i>Starlink (backup local)</span>
+      </div>
+    </div>
+    <div class="topology-viewport" tabindex="0" aria-label="Diagrama lógico; em telas pequenas, deslize para ver todos os pontos">
+      <svg id="topology-svg" viewBox="0 0 800 460" role="img" aria-label="Topologia lógica entre Sede Cuiabá, Wi-Fi Telecom, BSO, P11 e P12"></svg>
+    </div>
+    <p class="topology-note">Indicadores: resposta ICMP. Linhas: tipo de conexão, não tráfego ativo.</p>
+    <p class="topology-note">Backup via SRA / Mineiros, conforme o provedor. <span id="topology-updated">Aguardando primeira varredura</span>.</p>
+    <p class="topology-alert" id="topology-alert" role="status"></p>
     <div class="topology-tooltip" id="topology-tooltip" role="tooltip" hidden></div>
     </div>
   </section>

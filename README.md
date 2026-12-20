@@ -1,2 +1,3 @@
-# MT100-Painel
-Interface Web de consulta autenticada • MT100
+# Via Brasil — painel externo V8.31.1
+
+Espelho somente leitura, autenticado, do frontend interno. Retigráficos e mapa das concessões MT-100, MT-246 e MT-320 (incluindo MT-208 e ramal MT-480), e topologia SVG original. O catálogo operacional provém exclusivamente da publicação autorizada do CPD; caso não contenha o campo retigrafico, o painel mostra somente referências quilométricas, com aviso explícito. Nenhuma edição, coleta ou comando do CPD é acessível pelo site.

@@ -145,11 +145,11 @@ body.theme-light .topology-panel.panel-collapsed::after{color:var(--topo-cyan)}
 .topology-link-backup path{stroke:var(--topo-backup);stroke-dasharray:7 5}
 .topology-link-unconfigured path{stroke:#829ba9;stroke-width:2;stroke-dasharray:6 5}
 .topology-link[data-link-id=provider-backup] path{stroke-dasharray:none}
-
+.topology-link[data-link-id=p11-main] path,.topology-link[data-link-id=p12-main] path{stroke-dasharray:7 5}
 .topology-spine path{stroke:var(--topo-cyan);stroke-width:3}
 .topology-node>rect{fill:var(--topo-surface);stroke:var(--topo-cyan);stroke-width:.8}
-
-
+.topology-node-bso>rect{stroke:var(--topo-primary)}
+.topology-node-provider>rect,.topology-node-wan>rect,.topology-node-starlink-p11>rect,.topology-node-starlink-p12>rect{fill:none;stroke:none}
 .topology-site-name{font:750 15px 'Segoe UI',Arial,sans-serif;fill:var(--topo-ink)}
 .topology-locality{font:11px 'Segoe UI',Arial,sans-serif;fill:var(--topo-muted)}
 .topology-point-label{font:650 12px 'Segoe UI',Arial,sans-serif;fill:var(--topo-ink)}
