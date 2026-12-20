@@ -17,6 +17,12 @@ import {initRetigrafico} from './assets/js/retigrafico.js';
 import {mapCatalog} from './assets/js/retigrafico-catalog.js';
 
 const $=id=>document.getElementById(id);
+// Defesa visual adicional: o CPD também deve publicar sem endereços.
+function withoutAddresses(value){
+  if(Array.isArray(value))return value.map(withoutAddresses);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([k])=>k.toLowerCase()!=='ip').map(([k,v])=>[k,withoutAddresses(v)]));
+  return typeof value==='string'?value.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,'[oculto]'):value;
+}
 if(window.top!==window.self)throw Error('frame');
 const app=initializeApp(config), auth=getAuth(app), db=getFirestore(app);
 await setPersistence(auth,browserLocalPersistence);
@@ -53,17 +59,18 @@ function freshness(){
   const label=stale?'Dados desatualizados':delayed?'Sincronização atrasada':'Atualizado';
   $('mirror').dataset.state=stale?'old':delayed?'late':'ok';
   $('message').textContent=label+' · '+catalog.user+' · Envio '+new Date(shown.sent).toLocaleString('pt-BR')
-    +' · '+(shown.disconnected?'Sem conexão':('Ciclo de '+shown.minutes+' min'));
+    +' · '+(shown.disconnected?'Sem conexão':('Ciclo de '+shown.minutes+' min'))+(catalog.include_ips===true?' · Aguardando publicação sem IPs':'');
   $('updated').textContent=shown.valid?'Coleta há '+Math.floor(age)+' min':'Coleta sem confirmação';
   $('connection-warning').classList.toggle('visible',stale||shown.disconnected);
   $('connection-warning').textContent='Última leitura conhecida. A situação atual dos equipamentos é desconhecida.';
 }
 function paint(data,live){
   const timing=snapshotWindow(live,shown);
-  store.canViewIPs=catalog.include_ips===true;store.canEdit=false;
+  store.canViewIPs=false;store.canEdit=false;
   if(!topology){
     install(catalog.preferences);
     restorePreferences();
+    hideIPs(true);
     initInfrastructure(()=>renderInfrastructure());
     initPanels();
     topology=createTopologyView();
@@ -71,7 +78,6 @@ function paint(data,live){
     $('light-btn').onclick=()=>setTheme('light');
     $('dark-btn').onclick=()=>setTheme('dark');
     $('show-images').onchange=e=>showImages(e.target.checked);
-    $('hide-ips').onchange=e=>{hideIPs(e.target.checked);render();topology.refreshPrivacy();};
     $('fullscreen').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
   }
   const scan=Date.parse(data.last_scan), sent=live.sent.toMillis();
@@ -106,12 +112,12 @@ async function sync(id){
       const fixed=await read('catalog');
       if(id!==epoch)return;
       if(fixed.revision!==live.revision||fixed.uid!==live.uid)throw Error('Nova revisão');
-      catalog=JSON.parse(fixed.payload);revision=fixed.revision;
+      catalog=withoutAddresses(JSON.parse(fixed.payload));revision=fixed.revision;
     }
     if(id!==epoch||!auth.currentUser)return;
     validateLive(live,auth.currentUser.uid);
     if(shown?.sent!==live.sent.toMillis()){
-      try {paint(JSON.parse(live.payload),live);}
+      try {paint(withoutAddresses(JSON.parse(live.payload)),live);}
       catch {retigraph?.closePiP();document.body.classList.remove('open');shown=null;$('message').textContent='Falha ao montar painel. Recarregue a página.';}
     }
     else {Object.assign(shown,snapshotWindow(live,shown));shown.disconnected=false;freshness();}
